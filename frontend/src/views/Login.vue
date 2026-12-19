@@ -1,40 +1,58 @@
 <script setup>
 import { ref } from 'vue'
-import { RouterLink } from 'vue-router'
-import { useAuth0 } from '@auth0/auth0-vue'
+import { useRouter } from 'vue-router'
+import { entrar } from '@/services/auth'
 
-const { loginWithRedirect, isLoading } = useAuth0()
+const router = useRouter()
+const email = ref('')
+const password = ref('')
+const error = ref('')
+const enviando = ref(false)
 
-const mensaje = ref('')
-if (sessionStorage.getItem('serviteca_error') === 'no_autorizado') {
-  mensaje.value = 'Tu cuenta no está autorizada para usar el sistema. Contacta al administrador.'
-}
-sessionStorage.removeItem('serviteca_error')
-
-function ingresar() {
-  sessionStorage.setItem('serviteca_zona', 'personal')
-  loginWithRedirect({ authorizationParams: { prompt: 'login' } })
+async function ingresar() {
+  if (!email.value.trim() || !password.value) {
+    error.value = 'Ingresa tu correo y contraseña'
+    return
+  }
+  enviando.value = true
+  error.value = ''
+  const { error: e } = await entrar(email.value.trim(), password.value)
+  enviando.value = false
+  if (e) {
+    error.value =
+      e.status === 400
+        ? 'Correo o contraseña incorrectos'
+        : 'No se pudo conectar con el servidor. Revisa tu internet.'
+    return
+  }
+  router.push({ name: 'home' })
 }
 </script>
 
 <template>
   <div class="login-wrap">
-    <div class="card login-card">
-      <h1><LogoRedicar :alto="90" class="logo-centro" />
-        <p class="subtitulo">Acceso para el personal</p>
-      </h1>
-      <p class="subtitulo">Acceso para el personal</p>
+    <form class="card login-card" novalidate @submit.prevent="ingresar">
+      <h1>Serviteca</h1>
+      <p class="subtitulo">Acceso del administrador</p>
 
-      <p v-if="mensaje" class="alerta alerta-error">{{ mensaje }}</p>
-
-      <div class="acciones">
-        <button type="button" class="btn btn-primario" :disabled="isLoading" @click="ingresar">
-          {{ isLoading ? 'Cargando...' : 'Ingresar' }}
-        </button>
+      <div class="campo">
+        <label for="email">Correo</label>
+        <input id="email" v-model="email" type="email" autocomplete="username" />
       </div>
 
-      <p class="cambio">¿Eres cliente? <RouterLink to="/portal/login">Ingresa al portal</RouterLink></p>
-    </div>
+      <div class="campo" style="margin-top: 1rem">
+        <label for="password">Contraseña</label>
+        <input id="password" v-model="password" type="password" autocomplete="current-password" />
+      </div>
+
+      <p v-if="error" class="alerta alerta-error">{{ error }}</p>
+
+      <div class="acciones">
+        <button type="submit" class="btn btn-primario" :disabled="enviando">
+          {{ enviando ? 'Ingresando...' : 'Ingresar' }}
+        </button>
+      </div>
+    </form>
   </div>
 </template>
 
@@ -51,11 +69,5 @@ function ingresar() {
   width: 100%;
   max-width: 400px;
   margin-bottom: 0;
-}
-
-.cambio {
-  margin: 1.5rem 0 0;
-  font-size: 0.9rem;
-  color: var(--muted);
 }
 </style>

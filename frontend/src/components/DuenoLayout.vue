@@ -1,8 +1,11 @@
 <script setup>
-import { auth0 } from '@/services/auth0'
+import { supabase } from '@/services/supabase'
+import LogoRedicar from '@/components/LogoRedicar.vue'
 
-const salir = () =>
-  auth0.logout({ logoutParams: { returnTo: `${window.location.origin}/login` } })
+const salir = async () => {
+  await supabase.auth.signOut()
+  window.location.href = '/login'
+}
 </script>
 
 <template>
@@ -14,7 +17,6 @@ const salir = () =>
         <RouterLink :to="{ name: 'dueno-pagos' }" exact-active-class="on">Pagos</RouterLink>
         <RouterLink :to="{ name: 'dueno-personal' }" exact-active-class="on">Personal</RouterLink>
         <RouterLink :to="{ name: 'dueno-clientes' }" exact-active-class="on">Clientes</RouterLink>
-        <RouterLink :to="{ name: 'dueno-inventario' }" exact-active-class="on">Inventario</RouterLink>
         <RouterLink :to="{ name: 'dueno-reportes' }" exact-active-class="on">Reportes</RouterLink>
       </nav>
       <div class="d-acciones">

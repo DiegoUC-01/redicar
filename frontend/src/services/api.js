@@ -649,3 +649,68 @@ export const comprobantesApi = {
     })
   }
 }
+// Cliente HTTP para comunicarse con el backend Express
+export const api = {
+  async get(ruta, config = {}) {
+    const { data: { session } } = await supabase.auth.getSession()
+
+    const baseURL = import.meta.env.VITE_API_URL.replace(/\/$/, '')
+    const url = new URL(`${baseURL}${ruta}`)
+
+    // Agregar parámetros de consulta
+Object.entries(config.params || {}).forEach(([clave, valor]) => {
+  if (
+    valor !== undefined &&
+    valor !== null &&
+    String(valor).toLowerCase() !== 'undefined'
+  ) {
+    url.searchParams.append(clave, valor)
+  }
+})
+
+    const respuesta = await fetch(url, {
+      method: 'GET',
+      headers: {
+        'Content-Type': 'application/json',
+        ...(session?.access_token
+          ? { Authorization: `Bearer ${session.access_token}` }
+          : {})
+      }
+    })
+
+    const data = await respuesta.json().catch(() => ({}))
+
+    if (!respuesta.ok) {
+      const error = new Error(data.error || 'Error en la solicitud')
+      error.response = {
+        status: respuesta.status,
+        data
+      }
+      throw error
+    }
+
+    return { data }
+  }
+}
+
+// ==========================================
+// REPORTES DEL DUEÑO
+// ==========================================
+
+const consultarReporte = async (reporte, filtros) => {
+  const respuesta = await api.get(`/reportes/${reporte}`, {
+    params: filtros
+  })
+
+  return respuesta.data
+}
+
+export const reportesApi = {
+  resumen: (filtros) => consultarReporte('resumen', filtros),
+  ganancias: (filtros) => consultarReporte('ganancias', filtros),
+  servicios: (filtros) => consultarReporte('servicios', filtros),
+  productos: (filtros) => consultarReporte('productos', filtros),
+  rotacion: (filtros) => consultarReporte('rotacion', filtros),
+  clientes: (filtros) => consultarReporte('clientes', filtros),
+  general: (filtros) => consultarReporte('general', filtros)
+}

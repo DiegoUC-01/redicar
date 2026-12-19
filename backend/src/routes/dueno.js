@@ -27,19 +27,44 @@ router.get('/resumen', verificarDueno, async (req, res) => {
       prisma.pago.findMany({
         where: { fecha: { gte: desde, lte: hasta } },
         orderBy: { fecha: 'desc' },
-        include: {
+        select: {
+          id: true,
+          fecha: true,
+          monto: true,
+          metodo: true,
           comprobante: true,
-          usuario: { select: { nombre: true, email: true } },
-          orden: { select: { vehiculo: { select: { patente: true, cliente: { select: { nombre: true } } } } } }
+          orden: {
+            select: {
+              vehiculo: {
+                select: {
+                  patente: true,
+                  cliente: {
+                    select: { nombre: true }
+            }
+          }
         }
-      }),
+      }
+    }
+  }
+}),
       prisma.ordenTrabajo.findMany({
         where: { fechaIngreso: { gte: desde, lte: hasta } },
-        include: {
-          ordenServicios: { include: { servicio: { select: { nombre: true } } } },
-          ordenProductos: { include: { producto: { select: { nombre: true, costo: true } } } }
-        }
-      }),
+        select: {
+          id: true,
+          estado: true,
+          fechaIngreso: true,
+          ordenServicios: {
+            include: {
+              servicio: { select: { nombre: true } }
+      }
+    },
+    ordenProductos: {
+      include: {
+        producto: { select: { nombre: true, costo: true } }
+      }
+    }
+  }
+}),
       prisma.ordenTrabajo.groupBy({ by: ['estado'], _count: { _all: true } }),
       prisma.producto.findMany({
         where: { activo: true },
@@ -148,7 +173,7 @@ router.get('/resumen', verificarDueno, async (req, res) => {
         comprobante: p.comprobante?.numero ?? null,
         patente: p.orden?.vehiculo?.patente ?? null,
         cliente: p.orden?.vehiculo?.cliente?.nombre ?? null,
-        registradoPor: p.usuario?.nombre ?? p.usuario?.email ?? null
+        registradoPor: null
       }))
     })
   } catch (e) {
@@ -169,12 +194,28 @@ router.get('/pagos', verificarDueno, async (req, res) => {
       where,
       orderBy: { fecha: 'desc' },
       take: 500,
-      include: {
+      select: {
+        id: true,
+        ordenId: true,
+        monto: true,
+        metodo: true,
+        fecha: true,
         comprobante: true,
-        usuario: { select: { nombre: true, email: true } },
-        orden: { select: { id: true, vehiculo: { select: { patente: true, cliente: { select: { nombre: true, rut: true } } } } } }
+        orden: {
+          select: {
+            id: true,
+            vehiculo: {
+              select: {
+                patente: true,
+                cliente: {
+                  select: { nombre: true, rut: true }
+            }
+          }
+        }
       }
-    })
+    }
+  }
+})
     res.json(pagos)
   } catch (e) {
     console.error(e)

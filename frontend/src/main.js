@@ -1,13 +1,10 @@
 import './assets/main.css'
 import { createApp } from 'vue'
-import { createPinia } from 'pinia'
 import App from './App.vue'
 import router from './router'
-import { auth0 } from './services/auth0'
+import { iniciarSesion } from './services/auth'
 
-// Si el navegador restaura la página desde su caché (botón atrás), recarga para revalidar la sesión
-window.addEventListener('pageshow', (e) => {
-  if (e.persisted) window.location.reload()
+// Se lee la sesión guardada antes de montar, para que el router sepa si hay login
+iniciarSesion().finally(() => {
+  createApp(App).use(router).mount('#app')
 })
-
-createApp(App).use(createPinia()).use(auth0).use(router).mount('#app')
