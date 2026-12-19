@@ -1,10 +1,11 @@
 <script setup>
-import { ref } from 'vue'
-import { RouterLink, RouterView } from 'vue-router'
-import { useAuth0 } from '@auth0/auth0-vue'
+import { ref, computed } from 'vue'
+import { RouterLink, RouterView, useRouter } from 'vue-router'
+import { sesion, salir as cerrarSesion } from '@/services/auth'
 
-const { user, logout } = useAuth0()
+const router = useRouter()
 const menuAbierto = ref(false)
+const email = computed(() => sesion.value?.user?.email)
 
 const enlaces = [
   { to: '/', texto: 'Inicio' },
@@ -17,8 +18,9 @@ const enlaces = [
   { to: '/productos', texto: 'Inventario' }
 ]
 
-function salir() {
-  logout({ logoutParams: { returnTo: `${window.location.origin}/login` } })
+async function salir() {
+  await cerrarSesion()
+  router.push({ name: 'login' })
 }
 </script>
 
@@ -26,9 +28,8 @@ function salir() {
   <div class="layout">
     <aside class="sidebar" :class="{ abierto: menuAbierto }">
       <div class="marca">
-        <span class="logo">S</span>
-        <span>Serviteca</span>
-        <button class="menu-movil" @click="menuAbierto = !menuAbierto" aria-label="Menú">☰</button>
+          <RouterLink to="/" class="marca-logo"><LogoRedicar :alto="52" /></RouterLink>
+          <button class="menu-movil" @click="menuAbierto = !menuAbierto" aria-label="Menú">☰</button>
       </div>
       <nav @click="menuAbierto = false">
         <RouterLink v-for="e in enlaces" :key="e.to" :to="e.to" class="enlace">
@@ -36,7 +37,7 @@ function salir() {
         </RouterLink>
       </nav>
       <div class="usuario">
-        <small>{{ user?.email }}</small>
+        <small>{{ email }}</small>
         <button class="salir" @click="salir">Cerrar sesión</button>
       </div>
     </aside>
@@ -69,18 +70,20 @@ function salir() {
   display: flex;
   align-items: center;
   gap: 0.6rem;
-  font-weight: 700;
-  font-size: 1.1rem;
   margin-bottom: 2rem;
 }
+.marca-logo {
+  background: #fff;
+  border-radius: 8px;
+  padding: 0.35rem 0.6rem;
+  display: block;
+}
 
-.logo {
-  width: 32px;
-  height: 32px;
-  border-radius: 6px;
-  background: var(--primary);
-  display: grid;
-  place-items: center;
+.enlace.router-link-exact-active,
+.enlace.router-link-active:not([href='/']) {
+  background: rgba(46, 209, 24, 0.16);
+  color: #fff;
+  box-shadow: inset 3px 0 0 var(--accent);
 }
 
 .menu-movil {

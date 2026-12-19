@@ -20,7 +20,9 @@ function ingresar() {
 <template>
   <div class="login-wrap">
     <div class="card login-card">
-      <h1>Serviteca</h1>
+      <h1><LogoRedicar :alto="90" class="logo-centro" />
+        <p class="subtitulo">Acceso para el personal</p>
+      </h1>
       <p class="subtitulo">Acceso para el personal</p>
 
       <p v-if="mensaje" class="alerta alerta-error">{{ mensaje }}</p>

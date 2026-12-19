@@ -131,9 +131,9 @@ onMounted(cargar)
     <!-- Documento: es lo que sale al imprimir -->
     <article class="card documento">
       <header class="doc-cabecera">
-        <div>
-          <p class="doc-marca">Serviteca</p>
-          <p class="desc">Presupuesto de servicios</p>
+        <div class="doc-marca-bloque">
+          <LogoRedicar :alto="70" />
+          <p class="desc">Presupuesto de servicios</p>   <!-- en el comprobante: "Comprobante de pago" -->
         </div>
         <div class="doc-numero">
           <strong>N° {{ presupuesto.id }}</strong>
@@ -219,7 +219,7 @@ onMounted(cargar)
   flex-wrap: wrap;
   padding-bottom: 1rem;
   margin-bottom: 1.25rem;
-  border-bottom: 2px solid var(--text);
+  border-bottom: 2px solid var(--primary);
 }
 .doc-cabecera p {
   margin: 0;
@@ -242,6 +242,7 @@ onMounted(cargar)
 .doc-datos {
   margin-bottom: 1.25rem;
 }
+.doc-marca-bloque p { margin: 0.25rem 0 0; }
 .der {
   text-align: right;
   white-space: nowrap;

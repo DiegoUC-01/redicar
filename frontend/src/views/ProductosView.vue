@@ -1,7 +1,7 @@
 <script setup>
 import { ref, computed, onMounted, watch } from 'vue'
 import { RouterLink, useRoute, useRouter } from 'vue-router'
-import { api, productosApi, categoriasApi, mensajeError } from '@/services/api'
+import { productosApi, categoriasApi, mensajeError } from '@/services/api'
 import { formatearPesos } from '@/utils/validaciones'
 
 const route = useRoute()
@@ -14,7 +14,7 @@ const categoriaId = ref('')
 const soloBajo = ref(route.query.stockBajo === 'true')
 const cargando = ref(true)
 const error = ref('')
-const esDueno = ref(false)
+const esDueno = ref(true)
 const baseInventario = computed(() => route.path.startsWith('/dueno/inventario') ? '/dueno/inventario' : '/productos')
 
 const esBajo = (p) => p.stockActual <= p.stockMinimo
@@ -43,9 +43,7 @@ watch([busqueda, categoriaId, soloBajo], () => {
 
 onMounted(async () => {
   try {
-    const [{ data: perfil }, listaCategorias] = await Promise.all([api.get('/me'), categoriasApi.listar()])
-    esDueno.value = perfil.rol === 'dueno'
-    categorias.value = listaCategorias
+    categorias.value = await categoriasApi.listar()
   } catch (e) {
     error.value = mensajeError(e, 'No se pudieron cargar las categorías')
   }

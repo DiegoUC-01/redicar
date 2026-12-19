@@ -108,7 +108,7 @@ function etiquetaEstado(estado) {
   font-weight: 700;
   padding: 0.15rem 0.6rem;
   border-radius: 999px;
-  background: #fff7ed;
+  background: var(--primary-soft);
   color: var(--primary-dark);
   text-transform: capitalize;
 }

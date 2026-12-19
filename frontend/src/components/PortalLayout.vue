@@ -37,8 +37,7 @@ watch(() => route.fullPath, actualizarConteo)
   <div class="portal">
     <header class="barra">
       <RouterLink to="/portal" class="marca">
-        <span class="logo">S</span>
-        <span>Serviteca</span>
+        <LogoRedicar :alto="40" />
       </RouterLink>
       <div class="usuario">
         <RouterLink to="/portal/notificaciones" class="campana" aria-label="Notificaciones">
@@ -69,21 +68,9 @@ watch(() => route.fullPath, actualizarConteo)
 }
 
 .marca {
-  display: flex;
-  align-items: center;
-  gap: 0.6rem;
-  font-weight: 700;
-  font-size: 1.1rem;
-  color: #fff;
-}
-
-.logo {
-  width: 32px;
-  height: 32px;
-  border-radius: 6px;
-  background: var(--primary);
-  display: grid;
-  place-items: center;
+  background: #fff;
+  border-radius: 8px;
+  padding: 0.3rem 0.6rem;
 }
 
 .usuario {

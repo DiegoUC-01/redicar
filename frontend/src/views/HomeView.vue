@@ -1,10 +1,10 @@
 ﻿<script setup>
-import { ref, onMounted } from 'vue'
+import { ref, computed, onMounted } from 'vue'
 import { RouterLink } from 'vue-router'
-import { useAuth0 } from '@auth0/auth0-vue'
+import { sesion } from '@/services/auth'
 import { resumenApi, mensajeError } from '@/services/api'
 
-const { user } = useAuth0()
+const email = computed(() => sesion.value?.user?.email)
 const resumen = ref({ ordenesActivas: '—', stockBajo: '—', clientes: '—', vehiculos: '—' })
 const error = ref('')
 
@@ -19,7 +19,7 @@ onMounted(async () => {
 
 <template>
   <h1>Bienvenido</h1>
-  <p class="subtitulo">Sesión iniciada como {{ user?.email }}</p>
+  <p class="subtitulo">Sesión iniciada como {{ email }}</p>
 
   <div class="resumen">
     <RouterLink to="/ordenes" class="card dato">

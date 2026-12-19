@@ -15,6 +15,8 @@ function entrar(registro) {
 <template>
   <div class="login-wrap">
     <div class="card login-card">
+    <LogoRedicar :alto="90" class="logo-centro" />
+    <p class="subtitulo">Acceso para el personal</p>
       <h1>Portal de clientes</h1>
       <p class="subtitulo">Consulta el estado y el historial de tus vehículos</p>
 
@@ -52,4 +54,5 @@ function entrar(registro) {
   font-size: 0.9rem;
   color: var(--muted);
 }
+.logo-centro { margin: 0 auto 1rem; }
 </style>

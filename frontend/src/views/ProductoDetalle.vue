@@ -1,7 +1,7 @@
 <script setup>
 import { ref, reactive, computed, onMounted } from 'vue'
 import { RouterLink, useRoute } from 'vue-router'
-import { api, productosApi, mensajeError } from '@/services/api'
+import { productosApi, mensajeError } from '@/services/api'
 import { formatearPesos } from '@/utils/validaciones'
 import { fechaHora, nombreUsuario } from '@/utils/ordenes'
 
@@ -13,7 +13,7 @@ const cargando = ref(true)
 const error = ref('')
 const ok = ref('')
 const enviando = ref(false)
-const esDueno = ref(false)
+const esDueno = ref(true)
 const baseInventario = computed(() => route.path.startsWith('/dueno/inventario') ? '/dueno/inventario' : '/productos')
 
 const mov = reactive({ tipo: 'ENTRADA', cantidad: 1, motivo: '' })
@@ -93,12 +93,8 @@ function alternarActivo() {
   )
 }
 
-onMounted(async () => {
-  await Promise.all([
-    cargar(),
-    api.get('/me').then(({ data }) => { esDueno.value = data.rol === 'dueno' }).catch(() => {})
-  ])
-})
+onMounted(cargar)
+
 </script>
 
 <template>

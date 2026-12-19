@@ -8,7 +8,7 @@ const salir = () =>
 <template>
   <div class="d-app">
     <header class="d-top">
-      <strong class="d-marca">Serviteca · Dueño</strong>
+      <strong class="d-marca"><LogoRedicar :alto="38" class="d-logo" /></strong>
       <nav class="d-nav">
         <RouterLink :to="{ name: 'dueno' }" exact-active-class="on">Resumen</RouterLink>
         <RouterLink :to="{ name: 'dueno-pagos' }" exact-active-class="on">Pagos</RouterLink>
@@ -71,4 +71,8 @@ const salir = () =>
 .d-datos { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: .75rem; margin-bottom: 1rem; }
 .d-pos { color: #15803d; }
 .d-neg { color: #b45309; }
+.d-top { background: var(--sidebar); }
+.d-logo { background: #fff; border-radius: 6px; padding: 0.2rem 0.5rem; }
+.d-nav a.on { background: var(--primary); color: #fff; }
+.d-tabla tr.sel { background: var(--primary-soft); }
 </style>

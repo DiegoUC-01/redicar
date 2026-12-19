@@ -744,4 +744,10 @@ function exportar() {
 .r-cl-SIN_MOVIMIENTO { background: #fee2e2; color: #991b1b; }
 .r-cl-AGOTADO { background: #e5e7eb; color: #374151; }
 .total td { font-weight: 700; border-top: 2px solid #e5e7eb; }
+.r-tabs button.on { background: var(--primary); border-color: var(--primary); color: #fff; }
+.r-col { background: #a9dfa1; }
+.r-gan { background: var(--primary); }
+.r-prog div { background: var(--primary); }
+.r-c1 { background: #a9dfa1; }
+.r-c2 { background: var(--primary); }
 </style>
