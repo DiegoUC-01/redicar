@@ -10,16 +10,28 @@ const props = defineProps({ id: { type: String, required: true } })
 const vehiculo = ref(null)
 const cargando = ref(true)
 const error = ref('')
+const kmEditado = ref('')
+const guardandoKm = ref(false)
+const mensajeOk = ref('')
 
 onMounted(async () => {
   try {
     vehiculo.value = await vehiculosApi.historial(props.id)
+    kmEditado.value = vehiculo.value.kilometraje ?? ''
   } catch (e) {
     error.value = mensajeError(e, 'No se pudo cargar el historial')
   } finally {
     cargando.value = false
   }
 })
+
+async function guardarKilometraje() {
+  if (kmEditado.value !== '' && (!Number.isInteger(Number(kmEditado.value)) || Number(kmEditado.value) < 0)) { error.value = 'Ingresa un kilometraje válido'; return }
+  guardandoKm.value = true; error.value = ''; mensajeOk.value = ''
+  try { vehiculo.value = { ...vehiculo.value, ...(await vehiculosApi.actualizar(props.id, { kilometraje: kmEditado.value === '' ? null : Number(kmEditado.value) })) }; mensajeOk.value = 'Kilometraje actualizado' }
+  catch (e) { error.value = mensajeError(e, 'No se pudo actualizar el kilometraje') }
+  finally { guardandoKm.value = false }
+}
 
 function totalOrden(orden) {
   const servicios = (orden.ordenServicios || []).reduce(
@@ -38,7 +50,7 @@ function totalOrden(orden) {
   <RouterLink to="/vehiculos" class="volver">← Volver a vehículos</RouterLink>
 
   <p v-if="cargando">Cargando...</p>
-  <p v-else-if="error" class="alerta alerta-error">{{ error }}</p>
+  <p v-else-if="error && !vehiculo" class="alerta alerta-error">{{ error }}</p>
 
   <template v-else-if="vehiculo">
     <div class="encabezado">
@@ -66,6 +78,12 @@ function totalOrden(orden) {
       </div>
     </div>
 
+    <p v-if="error && vehiculo" class="alerta alerta-error">{{ error }}</p>
+    <div class="card kilometraje-card">
+      <div><strong>Kilometraje actual</strong><small>Actualiza el odómetro del vehículo</small></div>
+      <div class="km-edicion"><input v-model="kmEditado" type="number" min="0" placeholder="Kilómetros" /><button class="btn btn-primario" :disabled="guardandoKm" @click="guardarKilometraje">{{ guardandoKm ? 'Guardando...' : 'Guardar kilometraje' }}</button></div>
+      <p v-if="mensajeOk" class="alerta alerta-ok">{{ mensajeOk }}</p>
+    </div>
     <div class="card">
       <h2>Historial de servicios</h2>
 
@@ -102,6 +120,10 @@ function totalOrden(orden) {
 </template>
 
 <style scoped>
+.kilometraje-card { display:flex; align-items:center; justify-content:space-between; gap:1rem; flex-wrap:wrap; margin-bottom:1rem; }
+.kilometraje-card small { display:block; color:var(--muted); margin-top:.2rem; }
+.km-edicion { display:flex; gap:.6rem; flex-wrap:wrap; }
+.km-edicion input { max-width:180px; }
 .volver {
   display: inline-block;
   margin-bottom: 1rem;

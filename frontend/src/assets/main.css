@@ -1,18 +1,18 @@
 :root {
-  --bg: #f4f6f4;
+  --bg: #f5f7f5;
   --surface: #ffffff;
-  --border: #e0e6df;
-  --text: #15191e;
-  --muted: #667085;
-  --primary: #2e7d1f;        /* verde "REDI" */
-  --primary-dark: #1f5e14;
-  --primary-soft: #ecf7ea;   /* fondos suaves */
-  --primary-border: #b9e0b2;
-  --accent: #2ed118;         /* verde brillante del trazo */
-  --sidebar: #15191e;        /* negro del logo */
+  --border: #e4eae4;
+  --text: #202820;
+  --muted: #718071;
+  --primary: #218b35;
+  --primary-dark: #176b29;
+  --primary-soft: #edf7ee;
+  --primary-border: #c6e5cb;
+  --accent: #55c866;
+  --sidebar: #151a17;
   --danger: #c0392b;
-  --success: #1e8e3e;
-  --radius: 8px;
+  --success: #218b35;
+  --radius: 12px;
   font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
   color: var(--text);
 }
@@ -24,7 +24,11 @@
 body {
   margin: 0;
   background: var(--bg);
+  -webkit-font-smoothing: antialiased;
 }
+
+button, input, select, textarea { font: inherit; }
+button { transition: background .18s ease, border-color .18s ease, transform .18s ease, box-shadow .18s ease; }
 
 a {
   color: var(--primary);
@@ -50,8 +54,9 @@ h2 {
 .card {
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: var(--radius);
+  border-radius: 15px;
   padding: 1.5rem;
+  box-shadow: 0 3px 14px rgba(24, 45, 27, 0.035);
   margin-bottom: 1.5rem;
 }
 
@@ -100,9 +105,10 @@ select {
   font: inherit;
   padding: 0.6rem 0.75rem;
   border: 1px solid var(--border);
-  border-radius: 6px;
+  border-radius: 10px;
   background: #fff;
   width: 100%;
+  min-height: 42px;
 }
 
 input:focus,
@@ -126,8 +132,8 @@ input.invalido {
 .btn {
   font: inherit;
   font-weight: 600;
-  padding: 0.6rem 1.1rem;
-  border-radius: 6px;
+  padding: 0.7rem 1.15rem;
+  border-radius: 10px;
   border: 1px solid transparent;
   cursor: pointer;
   display: inline-flex;
@@ -138,10 +144,13 @@ input.invalido {
 .btn-primario {
   background: var(--primary);
   color: #fff;
+  box-shadow: 0 4px 10px rgba(33, 139, 53, .15);
 }
 
 .btn-primario:hover {
   background: var(--primary-dark);
+  transform: translateY(-1px);
+  box-shadow: 0 7px 15px rgba(33, 139, 53, .2);
 }
 
 .btn-secundario {

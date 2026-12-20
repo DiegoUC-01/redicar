@@ -252,7 +252,7 @@ onMounted(async () => {
               <td colspan="4" class="vacio">Sin productos registrados</td>
             </tr>
             <tr v-for="p in orden.ordenProductos" :key="p.id">
-              <td>{{ p.producto?.nombre }}</td>
+              <td>{{ p.producto?.nombre }}<template v-if="p.producto?.marca"> · {{ p.producto.marca }}</template></td>
               <td>{{ p.cantidad }}</td>
               <td>{{ formatearPesos(p.precioUnitario) }}</td>
               <td>{{ formatearPesos(p.cantidad * p.precioUnitario) }}</td>
@@ -270,7 +270,7 @@ onMounted(async () => {
             :value="p.id"
             :disabled="p.stockActual < 1"
           >
-            {{ p.nombre }} — {{ formatearPesos(p.precioVenta) }} (stock: {{ p.stockActual }})
+            {{ p.nombre }}{{ p.marca ? ' · ' + p.marca : '' }} — {{ formatearPesos(p.precioVenta) }} (stock: {{ p.stockActual }})
           </option>
         </select>
         <input v-model.number="cantProducto" type="number" min="1" class="num" />

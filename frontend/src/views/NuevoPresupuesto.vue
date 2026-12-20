@@ -84,7 +84,7 @@ function agregarProducto() {
       tipo: 'Producto',
       servicioId: null,
       productoId: p.id,
-      descripcion: p.nombre,
+      descripcion: `${p.nombre}${p.marca ? ` · ${p.marca}` : ''}`, 
       stock: p.stockActual,
       cantidad: 1,
       precioUnitario: p.precioVenta
@@ -188,7 +188,7 @@ onMounted(async () => {
         <input
           v-model="busqueda"
           class="buscador"
-          placeholder="Buscar por patente, marca, RUT o nombre del dueño..."
+          placeholder="Buscar por patente, marca o nombre del dueño..."
           aria-label="Buscar vehículo"
         />
         <p v-if="buscando" class="desc">Buscando...</p>
@@ -224,7 +224,7 @@ onMounted(async () => {
         <select v-model="selProducto" aria-label="Producto">
           <option value="">Agregar producto...</option>
           <option v-for="p in catalogoProductos" :key="p.id" :value="p.id">
-            {{ p.nombre }} — {{ formatearPesos(p.precioVenta) }} (stock: {{ p.stockActual }})
+            {{ p.nombre }}{{ p.marca ? ' · ' + p.marca : '' }} — {{ formatearPesos(p.precioVenta) }} (stock: {{ p.stockActual }})
           </option>
         </select>
         <button type="button" class="btn btn-secundario" :disabled="!selProducto" @click="agregarProducto">

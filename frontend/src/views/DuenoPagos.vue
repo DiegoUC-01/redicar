@@ -67,7 +67,7 @@ onMounted(cargar)
         <thead>
           <tr>
             <th>Fecha</th><th>Comprobante</th><th>Orden</th><th>Patente</th><th>Cliente</th>
-            <th>RUT</th><th>Método</th><th>Registrado por</th><th class="num">Monto</th>
+            <th>Método</th><th>Registrado por</th><th class="num">Monto</th>
           </tr>
         </thead>
         <tbody>
@@ -77,12 +77,12 @@ onMounted(cargar)
             <td>#{{ p.orden?.id }}</td>
             <td>{{ p.orden?.vehiculo?.patente ?? '-' }}</td>
             <td>{{ p.orden?.vehiculo?.cliente?.nombre ?? '-' }}</td>
-            <td>{{ p.orden?.vehiculo?.cliente?.rut ?? '-' }}</td>
+            
             <td>{{ p.metodo }}</td>
             <td>{{ p.usuario?.nombre ?? p.usuario?.email ?? '-' }}</td>
             <td class="num">{{ clp(p.monto) }}</td>
           </tr>
-          <tr v-if="!pagos.length"><td colspan="9" class="d-vacio">Sin pagos en el período</td></tr>
+          <tr v-if="!pagos.length"><td colspan="8" class="d-vacio">Sin pagos en el período</td></tr>
         </tbody>
       </table>
     </div>

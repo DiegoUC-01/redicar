@@ -24,7 +24,6 @@ import ComprobanteView from '@/views/ComprobanteView.vue'
 import DuenoLayout from '@/components/DuenoLayout.vue'
 import Dueno from '@/views/Dueno.vue'
 import DuenoPagos from '@/views/DuenoPagos.vue'
-import DuenoPersonal from '@/views/DuenoPersonal.vue'
 import DuenoClientes from '@/views/DuenoClientes.vue'
 import DuenoReportes from '@/views/DuenoReportes.vue'
 
@@ -82,11 +81,6 @@ const router = createRouter({
       path: 'pagos',
       name: 'dueno-pagos',
       component: DuenoPagos
-    },
-    {
-      path: 'personal',
-      name: 'dueno-personal',
-      component: DuenoPersonal
     },
     {
       path: 'clientes',

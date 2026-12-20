@@ -51,7 +51,7 @@ onMounted(cargar)
   <div class="encabezado">
     <div>
       <h1>Órdenes de trabajo</h1>
-      <p class="subtitulo">Busca por patente, cliente, RUT o N° de orden</p>
+      <p class="subtitulo">Busca por patente, cliente o N° de orden</p>
     </div>
     <RouterLink to="/ordenes/nueva" class="btn btn-primario">+ Nueva orden</RouterLink>
   </div>

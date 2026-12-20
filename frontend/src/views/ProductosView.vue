@@ -81,6 +81,7 @@ onMounted(async () => {
           <tr>
             <th>Código</th>
             <th>Producto</th>
+            <th>Marca</th>
             <th>Categoría</th>
             <th>Stock</th>
             <th>Mínimo</th>
@@ -89,10 +90,10 @@ onMounted(async () => {
         </thead>
         <tbody>
           <tr v-if="cargando">
-            <td colspan="6" class="vacio">Cargando...</td>
+            <td colspan="7" class="vacio">Cargando...</td>
           </tr>
           <tr v-else-if="!productos.length">
-            <td colspan="6" class="vacio">No hay productos para mostrar</td>
+            <td colspan="7" class="vacio">No hay productos para mostrar</td>
           </tr>
           <tr
             v-for="p in productos"
@@ -107,6 +108,7 @@ onMounted(async () => {
               <strong>{{ p.nombre }}</strong>
               <small v-if="!p.activo" class="desc"> (inactivo)</small>
             </td>
+            <td>{{ p.marca || '—' }}</td>
             <td>{{ p.categoria?.nombre || '—' }}</td>
             <td>
               <span class="stock" :class="{ bajo: esBajo(p) }">{{ p.stockActual }}</span>

@@ -63,7 +63,7 @@ onMounted(cargar)
   <div class="encabezado">
     <div>
       <h1>Clientes</h1>
-      <p class="subtitulo">Busca por nombre o RUT</p>
+      <p class="subtitulo">Busca por nombre</p>
     </div>
     <RouterLink to="/clientes/nuevo" class="btn btn-primario">+ Nuevo cliente</RouterLink>
   </div>
@@ -78,7 +78,6 @@ onMounted(cargar)
         <thead>
           <tr>
             <th>Nombre</th>
-            <th>RUT</th>
             <th>Teléfono</th>
             <th>Correo</th>
             <th>Vehículos</th>
@@ -88,10 +87,10 @@ onMounted(cargar)
         </thead>
         <tbody>
           <tr v-if="cargando">
-            <td colspan="7" class="vacio">Cargando...</td>
+            <td colspan="6" class="vacio">Cargando...</td>
           </tr>
           <tr v-else-if="!clientes.length">
-            <td colspan="7" class="vacio">No hay clientes registrados</td>
+            <td colspan="6" class="vacio">No hay clientes registrados</td>
           </tr>
           <tr
             v-for="c in clientes"
@@ -103,7 +102,6 @@ onMounted(cargar)
             <td>
               <strong>{{ c.nombre }}</strong>
             </td>
-            <td>{{ c.rut }}</td>
             <td>{{ c.telefono }}</td>
             <td>{{ c.correo || '—' }}</td>
             <td>{{ c._count?.vehiculos ?? c.vehiculos?.length ?? 0 }}</td>

@@ -125,6 +125,7 @@ model Producto {
   id           Int      @id @default(autoincrement())
   codigo       String?  @unique @db.VarChar(30)
   nombre       String   @db.VarChar(120)
+  marca        String?  @db.VarChar(80)
   categoriaId  Int?     @map("categoria_id")
   costo        Int      @default(0)
   precioVenta  Int      @map("precio_venta")

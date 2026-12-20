@@ -148,8 +148,6 @@ onMounted(cargar)
           <dd>{{ presupuesto.vehiculo.cliente?.nombre ?? '—' }}</dd>
         </div>
         <div>
-          <dt>RUT</dt>
-          <dd>{{ presupuesto.vehiculo.cliente?.rut ?? '—' }}</dd>
         </div>
         <div>
           <dt>Vehículo</dt>

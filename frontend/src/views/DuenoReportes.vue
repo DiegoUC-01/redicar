@@ -167,7 +167,6 @@ function exportar() {
   } else if (t === 'clientes') {
     descargarCsv('clientes', [
       { titulo: 'Cliente', campo: 'nombre' },
-      { titulo: 'RUT', campo: 'rut' },
       { titulo: 'Órdenes', campo: 'ordenes' },
       { titulo: 'Vehículos', campo: 'vehiculos' },
       { titulo: 'Total', campo: 'total' },
@@ -505,12 +504,12 @@ function exportar() {
         <div class="d-card">
           <h2>Stock bajo ({{ datos.stockBajo.length }})</h2>
           <table class="d-tabla">
-            <thead><tr><th>Producto</th><th class="num">Stock</th><th class="num">Mínimo</th></tr></thead>
+            <thead><tr><th>Producto</th><th>Marca</th><th class="num">Stock</th><th class="num">Mínimo</th></tr></thead>
             <tbody>
               <tr v-for="p in datos.stockBajo" :key="p.id">
-                <td>{{ p.nombre }}</td><td class="num d-neg">{{ p.stockActual }}</td><td class="num">{{ p.stockMinimo }}</td>
+                <td>{{ p.nombre }}</td><td>{{ p.marca || '—' }}</td><td class="num d-neg">{{ p.stockActual }}</td><td class="num">{{ p.stockMinimo }}</td>
               </tr>
-              <tr v-if="!datos.stockBajo.length"><td colspan="3" class="d-vacio">Todo en orden</td></tr>
+              <tr v-if="!datos.stockBajo.length"><td colspan="4" class="d-vacio">Todo en orden</td></tr>
             </tbody>
           </table>
         </div>
@@ -608,14 +607,13 @@ function exportar() {
         <table class="d-tabla">
           <thead>
             <tr>
-              <th>Cliente</th><th>RUT</th><th class="num">Órdenes</th><th class="num">Autos</th>
+              <th>Cliente</th><th class="num">Órdenes</th><th class="num">Autos</th>
               <th class="num">Total</th><th class="num">Pagado</th><th class="num">Saldo</th><th>Última visita</th>
             </tr>
           </thead>
           <tbody>
             <tr v-for="c in datos.ranking" :key="c.id">
               <td>{{ c.nombre }}</td>
-              <td>{{ c.rut ?? '—' }}</td>
               <td class="num">{{ c.ordenes }}</td>
               <td class="num">{{ c.vehiculos }}</td>
               <td class="num">{{ clp(c.total) }}</td>

@@ -45,10 +45,6 @@ onMounted(async () => {
       <h2>Datos del cliente</h2>
       <dl class="datos">
         <div>
-          <dt>RUT</dt>
-          <dd>{{ cliente.rut }}</dd>
-        </div>
-        <div>
           <dt>Teléfono</dt>
           <dd>{{ cliente.telefono }}</dd>
         </div>

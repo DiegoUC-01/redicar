@@ -84,7 +84,7 @@ function agregarProducto() {
   else {
     productos.value.push({
       productoId: p.id,
-      nombre: p.nombre,
+      nombre: `${p.nombre}${p.marca ? ` · ${p.marca}` : ''}`,
       stock: p.stockActual,
       cantidad: 1,
       precioUnitario: p.precioVenta
@@ -199,7 +199,7 @@ onMounted(async () => {
         <input
           v-model="busqueda"
           class="buscador"
-          placeholder="Buscar por patente, marca, modelo, RUT o nombre del dueño..."
+          placeholder="Buscar por patente, marca, modelo, nombre del dueño..."
         />
         <p v-if="buscando" class="desc">Buscando...</p>
         <ul v-if="resultados.length" class="resultados">
@@ -274,7 +274,7 @@ onMounted(async () => {
             :value="p.id"
             :disabled="p.stockActual < 1"
           >
-            {{ p.nombre }} — {{ formatearPesos(p.precioVenta) }} (stock: {{ p.stockActual }})
+            {{ p.nombre }}{{ p.marca ? ' · ' + p.marca : '' }} — {{ formatearPesos(p.precioVenta) }} (stock: {{ p.stockActual }})
           </option>
         </select>
         <button type="button" class="btn btn-secundario" @click="agregarProducto">Agregar</button>

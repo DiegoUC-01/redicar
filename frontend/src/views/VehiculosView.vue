@@ -44,9 +44,9 @@ onMounted(cargar)
   <div class="encabezado">
     <div>
       <h1>Vehículos</h1>
-      <p class="subtitulo">Busca por patente, marca, modelo o RUT del dueño</p>
+      <p class="subtitulo">Busca por patente, marca o modelo</p>
     </div>
-    <RouterLink to="/clientes" class="btn btn-primario">+ Registrar cliente y vehículo</RouterLink>
+    <RouterLink to="/vehiculos/nuevo" class="btn btn-primario">+ Registrar vehículo</RouterLink>
   </div>
 
   <div class="card">
@@ -82,6 +82,7 @@ onMounted(cargar)
               <RouterLink v-if="v.cliente" :to="`/clientes/${v.cliente.id}`">
                 {{ v.cliente.nombre }}
               </RouterLink>
+              <span v-else>Sin registro</span>
             </td>
             <td>{{ formatearFecha(v.creadoEn) }}</td>
             <td>

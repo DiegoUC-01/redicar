@@ -212,7 +212,7 @@ export const vehiculosApi = {
       await supabase
         .from('vehiculos')
         .insert({
-          cliente_id: d.clienteId,
+          cliente_id: d.clienteId || null,
           patente: limpiarPatente(d.patente),
           marca: d.marca,
           modelo: d.modelo,
@@ -223,6 +223,13 @@ export const vehiculosApi = {
         .single(),
       { duplicado: 'Ya existe un vehiculo con esa patente', invalido: 'Patente o año inválido' }
     )
+    return camelizar(v)
+  },
+
+  async actualizar(id, d) {
+    const cambios = {}
+    if (d.kilometraje !== undefined) cambios.kilometraje = d.kilometraje
+    const v = revisar(await supabase.from('vehiculos').update(cambios).eq('id', id).select().single())
     return camelizar(v)
   },
 
@@ -290,7 +297,7 @@ export const productosApi = {
   async listar(params = {}) {
     let query = supabase.from('productos').select('*, categoria:categorias_producto(*)').order('nombre')
     const texto = buscar(params.q)
-    if (texto) query = query.or(`nombre.ilike.%${texto}%,codigo.ilike.%${texto}%`)
+    if (texto) query = query.or(`nombre.ilike.%${texto}%,codigo.ilike.%${texto}%,marca.ilike.%${texto}%`)
     if (params.categoriaId) query = query.eq('categoria_id', params.categoriaId)
     if (params.activos) query = query.eq('activo', true)
     let lista = camelizar(revisar(await query))
@@ -319,6 +326,7 @@ export const productosApi = {
         .from('productos')
         .insert({
           nombre: d.nombre,
+          marca: d.marca || null,
           codigo: d.codigo || null,
           categoria_id: d.categoriaId || null,
           costo: d.costo,
@@ -346,6 +354,7 @@ export const productosApi = {
   async actualizar(id, d) {
     const columnas = {
       nombre: 'nombre',
+      marca: 'marca',
       codigo: 'codigo',
       categoriaId: 'categoria_id',
       costo: 'costo',

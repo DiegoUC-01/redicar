@@ -51,7 +51,7 @@ onMounted(cargar)
     <h1>Clientes</h1>
 
     <div class="d-filtros">
-      <label>Buscar <input v-model="q" placeholder="Nombre, RUT, teléfono o correo" @keyup.enter="cargar" /></label>
+      <label>Buscar <input v-model="q" placeholder="Nombre, teléfono o correo" @keyup.enter="cargar" /></label>
       <button @click="cargar" :disabled="cargando">{{ cargando ? 'Cargando...' : 'Buscar' }}</button>
     </div>
 
@@ -61,7 +61,7 @@ onMounted(cargar)
       <table class="d-tabla">
         <thead>
           <tr>
-            <th>Nombre</th><th>RUT</th><th>Teléfono</th><th>Correo</th><th>Mecánico asignado</th><th>Cuenta portal</th>
+            <th>Nombre</th><th>Teléfono</th><th>Correo</th><th>Mecánico asignado</th><th>Cuenta portal</th>
             <th class="num">Autos</th><th class="num">Órdenes</th>
             <th class="num">Total</th><th class="num">Pagado</th><th class="num">Saldo</th>
           </tr>
@@ -69,7 +69,7 @@ onMounted(cargar)
         <tbody>
           <tr v-for="c in lista" :key="c.id" class="click" :class="{ sel: seleccionado === c.id }" @click="abrir(c)">
             <td>{{ c.nombre }}</td>
-            <td>{{ c.rut }}</td>
+            
             <td>{{ c.telefono }}</td>
             <td>{{ c.correo ?? '-' }}</td>
             <td>{{ c.mecanico?.nombre ?? c.mecanico?.email ?? 'Sin asignar' }}</td>
@@ -80,7 +80,7 @@ onMounted(cargar)
             <td class="num d-pos">{{ clp(c.pagado) }}</td>
             <td class="num d-neg">{{ clp(c.saldo) }}</td>
           </tr>
-          <tr v-if="!lista.length"><td colspan="11" class="d-vacio">Sin clientes</td></tr>
+          <tr v-if="!lista.length"><td colspan="10" class="d-vacio">Sin clientes</td></tr>
         </tbody>
       </table>
       <p style="font-size: .8rem; color: #6b7280">Haz clic en un cliente para ver el detalle.</p>
@@ -92,7 +92,7 @@ onMounted(cargar)
       <div class="d-card">
         <h2>{{ detalle.nombre }}</h2>
         <div class="d-datos">
-          <div class="d-dato">RUT<b>{{ detalle.rut }}</b></div>
+          
           <div class="d-dato">Teléfono<b>{{ detalle.telefono }}</b></div>
           <div class="d-dato">Correo<b>{{ detalle.correo ?? '-' }}</b></div>
           <div class="d-dato">Mecánico asignado<b>{{ detalle.mecanico?.nombre ?? detalle.mecanico?.email ?? 'Sin asignar' }}</b></div>

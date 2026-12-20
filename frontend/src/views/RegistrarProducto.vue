@@ -8,6 +8,7 @@ const route = useRoute()
 const baseInventario = route.path.startsWith('/dueno/inventario') ? '/dueno/inventario' : '/productos'
 const form = reactive({
   nombre: '',
+  marca: '',
   codigo: '',
   categoriaId: '',
   costo: 0,
@@ -56,6 +57,7 @@ async function guardar() {
   try {
     const p = await productosApi.crear({
       nombre: form.nombre.trim(),
+      marca: form.marca.trim(),
       codigo: form.codigo.trim(),
       categoriaId: form.categoriaId || null,
       costo: Number(form.costo),
@@ -95,6 +97,11 @@ onMounted(async () => {
           :class="{ invalido: tocado && errores.nombre }"
         />
         <small v-if="tocado && errores.nombre" class="error">{{ errores.nombre }}</small>
+      </div>
+
+      <div class="campo">
+        <label for="marca">Marca</label>
+        <input id="marca" v-model="form.marca" maxlength="80" placeholder="Ej: Michelin" />
       </div>
 
       <div class="campo">

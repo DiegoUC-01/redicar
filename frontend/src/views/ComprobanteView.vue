@@ -17,7 +17,7 @@ const pago = computed(() => comprobante.value?.pago)
 
 const lineas = computed(() => [
   ...(orden.value?.ordenServicios ?? []).map((s) => ({ ...s, nombre: s.servicio?.nombre })),
-  ...(orden.value?.ordenProductos ?? []).map((p) => ({ ...p, nombre: p.producto?.nombre }))
+  ...(orden.value?.ordenProductos ?? []).map((p) => ({ ...p, nombre: `${p.producto?.nombre ?? ''}${p.producto?.marca ? ` · ${p.producto.marca}` : ''}` }))
 ])
 
 const totalOrden = computed(() => orden.value?.total ?? totalLineas(lineas.value))
@@ -64,10 +64,6 @@ onMounted(async () => {
         <div>
           <dt>Cliente</dt>
           <dd>{{ orden.vehiculo.cliente?.nombre ?? '—' }}</dd>
-        </div>
-        <div>
-          <dt>RUT</dt>
-          <dd>{{ orden.vehiculo.cliente?.rut ?? '—' }}</dd>
         </div>
         <div>
           <dt>Vehículo</dt>

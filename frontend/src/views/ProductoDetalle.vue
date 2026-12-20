@@ -1,7 +1,7 @@
 <script setup>
 import { ref, reactive, computed, onMounted } from 'vue'
 import { RouterLink, useRoute } from 'vue-router'
-import { productosApi, mensajeError } from '@/services/api'
+import { productosApi, categoriasApi, mensajeError } from '@/services/api'
 import { formatearPesos } from '@/utils/validaciones'
 import { fechaHora, nombreUsuario } from '@/utils/ordenes'
 
@@ -17,7 +17,8 @@ const esDueno = ref(true)
 const baseInventario = computed(() => route.path.startsWith('/dueno/inventario') ? '/dueno/inventario' : '/productos')
 
 const mov = reactive({ tipo: 'ENTRADA', cantidad: 1, motivo: '' })
-const edicion = reactive({ costo: 0, precioVenta: 0, stockMinimo: 0 })
+const edicion = reactive({ nombre: '', marca: '', codigo: '', categoriaId: '', costo: 0, precioVenta: 0, stockMinimo: 0 })
+const categorias = ref([])
 
 const stockBajo = computed(
   () => producto.value && producto.value.stockActual <= producto.value.stockMinimo
@@ -27,6 +28,10 @@ async function cargar() {
   try {
     const p = await productosApi.obtener(props.id)
     producto.value = p
+    edicion.nombre = p.nombre
+    edicion.marca = p.marca || ''
+    edicion.codigo = p.codigo || ''
+    edicion.categoriaId = p.categoriaId || ''
     edicion.costo = p.costo
     edicion.precioVenta = p.precioVenta
     edicion.stockMinimo = p.stockMinimo
@@ -76,6 +81,10 @@ function guardarDatos() {
   ejecutar(
     () =>
       productosApi.actualizar(props.id, {
+        nombre: edicion.nombre.trim(),
+        marca: edicion.marca.trim() || null,
+        codigo: edicion.codigo.trim() || null,
+        categoriaId: edicion.categoriaId || null,
         costo: Number(edicion.costo),
         precioVenta: Number(edicion.precioVenta),
         stockMinimo: Number(edicion.stockMinimo)
@@ -93,7 +102,10 @@ function alternarActivo() {
   )
 }
 
-onMounted(cargar)
+onMounted(async () => {
+  await cargar()
+  try { categorias.value = await categoriasApi.listar() } catch (e) { error.value = mensajeError(e, 'No se pudieron cargar las categorías') }
+})
 
 </script>
 
@@ -108,7 +120,7 @@ onMounted(cargar)
       <div>
         <h1>{{ producto.nombre }}</h1>
         <p class="subtitulo">
-          {{ producto.codigo || 'Sin código' }} · {{ producto.categoria?.nombre || 'Sin categoría' }}
+          {{ producto.marca || 'Sin marca' }} · {{ producto.codigo || 'Sin código' }} · {{ producto.categoria?.nombre || 'Sin categoría' }}
           <template v-if="!producto.activo"> · Inactivo</template>
         </p>
       </div>
@@ -146,6 +158,14 @@ onMounted(cargar)
       <div v-if="esDueno" class="card">
         <h2>Datos del producto</h2>
         <form class="mov" @submit.prevent="guardarDatos">
+          <label>Nombre del producto</label>
+          <input v-model="edicion.nombre" maxlength='120' required />
+          <label>Marca</label>
+          <input v-model="edicion.marca" maxlength='80' placeholder='Ej: Michelin' />
+          <label>Código</label>
+          <input v-model="edicion.codigo" maxlength='30' />
+          <label>Categoría</label>
+          <select v-model="edicion.categoriaId"><option value="">Sin categoría</option><option v-for='c in categorias' :key='c.id' :value='c.id'>{{ c.nombre }}</option></select>
           <label>Costo (CLP)</label>
           <input v-model.number="edicion.costo" type="number" min="0" />
           <label>Precio de venta (CLP)</label>
