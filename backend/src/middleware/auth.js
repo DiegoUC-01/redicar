@@ -7,10 +7,6 @@ const SUPABASE_ANON_KEY = process.env.SUPABASE_ANON_KEY
 const TTL_MS = 5 * 60 * 1000
 const cachePerfiles = new Map()
 
-export function invalidarPerfil(id) {
-  cachePerfiles.delete(id)
-}
-
 async function obtenerPerfil(id, email, emailVerificado) {
   const enCache = cachePerfiles.get(id)
 
@@ -117,11 +113,8 @@ export async function identificar(req, res, next) {
 
 // Solo administradores / trabajadores.
 export function soloPersonal(req, res, next) {
-  if (!req.perfil || req.perfil.rol === 'cliente') {
-    return res.status(403).json({
-      error: 'Tu cuenta no está autorizada para usar el sistema',
-      codigo: 'NO_AUTORIZADO'
-    })
+  if (!req.perfil || req.perfil.rol !== 'dueno') {
+    return res.status(403).json({ error: 'Acceso no autorizado' })
   }
 
   req.usuario = {
@@ -133,35 +126,5 @@ export function soloPersonal(req, res, next) {
   next()
 }
 
-// Solo clientes con cuenta vinculada a un RUT.
-export function soloCliente(req, res, next) {
-  if (
-    !req.perfil ||
-    req.perfil.rol !== 'cliente' ||
-    !req.perfil.clienteRut
-  ) {
-    return res.status(403).json({
-      error: 'Debes vincular tu cuenta con tu RUT',
-      codigo: 'SIN_VINCULAR'
-    })
-  }
-
-  req.cliente = { rut: req.perfil.clienteRut }
-
-  next()
-}
-
-// Solo el dueño.
-export function soloDueno(req, res, next) {
-  if (!req.perfil || req.perfil.rol !== 'dueno') {
-    return res.status(403).json({
-      error: 'Solo el dueño puede acceder a esta sección',
-      codigo: 'SOLO_DUENO'
-    })
-  }
-
-  next()
-}
-
 export const verificarToken = [identificar, soloPersonal]
-export const verificarDueno = [identificar, soloPersonal, soloDueno]
+export const verificarDueno = verificarToken
