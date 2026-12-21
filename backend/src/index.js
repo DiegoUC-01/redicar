@@ -19,7 +19,21 @@ import reportesRouter from './routes/reportes.js'
 const app = express()
 const PORT = process.env.PORT || 3000
 
-app.use(cors({ origin: process.env.FRONTEND_URL || 'http://localhost:5173' }))
+const origenesPermitidos = [
+  process.env.FRONTEND_URL,
+  'https://localhost',
+  'http://localhost:5173'
+].filter(Boolean)
+
+app.use(cors({
+  origin: (origin, callback) => {
+    if (!origin || origenesPermitidos.includes(origin)) {
+      return callback(null, true)
+    }
+
+    return callback(new Error('Origen no permitido por CORS'))
+  }
+}))
 app.use(express.json())
 
 app.get('/api/health', (req, res) => res.json({ ok: true }))
